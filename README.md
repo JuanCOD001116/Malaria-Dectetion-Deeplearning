@@ -1,4 +1,58 @@
-# Malaria Detection — Contrastive Learning + Modelos Clásicos
+# 🔬 Malaria Detection with Deep Learning
+
+**Supervised Contrastive Learning (ResNet18 + SupCon) + classical classifiers to detect malaria-infected blood cells — ~97% test accuracy and AUC 0.993, with a fully reproducible pipeline.**
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![pytest](https://img.shields.io/badge/tests-36_pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
+![Colab](https://img.shields.io/badge/Google_Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)
+
+🎥 **Video walkthrough:** [youtu.be/tsSfXmz2XoQ](https://youtu.be/tsSfXmz2XoQ) · 📄 **Paper:** [Proyecto_final_Modelos_II_paper.pdf](Proyecto_final_Modelos_II_paper.pdf)
+
+## Overview
+
+Binary classification of 27,558 cell images from the [Cell Images for Detecting Malaria](https://www.kaggle.com/datasets/iarunava/cell-images-for-detecting-malaria) dataset (*Parasitized* vs *Uninfected*), built in two stages:
+
+1. A **ResNet18 encoder** trained with **Supervised Contrastive Learning (SupCon)** learns 1024-dimensional embeddings where cells of the same class cluster together.
+2. **Five classical models** (Logistic Regression, KNN, Random Forest, MLP, SVM) are trained on those embeddings and compared with 95% bootstrap confidence intervals.
+3. **PCA, UMAP and cosine similarity** analysis show how well the embedding space separates both classes.
+
+## Results (test set, N = 4,135)
+
+| Model | Accuracy | F1 macro | ROC-AUC | 95% CI (accuracy) |
+|---|---:|---:|---:|---|
+| **MLP** | **0.9703** | **0.9703** | **0.9932** | [0.9649, 0.9758] |
+| **Linear SVM** | **0.9703** | **0.9703** | n/a | [0.9644, 0.9756] |
+| KNN (k = 11, cosine) | 0.9700 | 0.9700 | 0.9852 | [0.9640, 0.9753] |
+| Logistic Regression | 0.9698 | 0.9698 | 0.9931 | [0.9642, 0.9753] |
+| Random Forest | 0.9688 | 0.9688 | 0.9928 | [0.9635, 0.9741] |
+
+All five models land within one confidence interval of each other: the heavy lifting is done by the contrastive embeddings, so even simple classifiers reach ~97%.
+
+## Engineering highlights
+
+- **Reproducible by design:** fixed seeds, versioned YAML hyperparameters (`configs/`), CLI scripts (`scripts/`) and a modular package (`src/`).
+- **Two execution paths:** 6 notebooks that run end-to-end on Google Colab (T4 GPU) or locally on CPU/GPU.
+- **Tested:** 36 pytest tests, including an end-to-end test on synthetic data.
+- **Documented:** full academic report with methodology, figures and the SupCon loss derivation in [docs/REPORTE_ACADEMICO.md](docs/REPORTE_ACADEMICO.md).
+
+## Quick start
+
+```bash
+git clone https://github.com/JuanCOD001116/Malaria-Dectetion-Deeplearning.git
+cd Malaria-Dectetion-Deeplearning
+pip install -r requirements.txt      # or: conda env create -f environment.yml
+pytest                               # run the test suite
+```
+
+Then follow the step-by-step guide below (Colab route recommended) to download the dataset with the Kaggle API, train the encoder and evaluate the classifiers.
+
+---
+
+## Documentación completa (español)
+
+### Malaria Detection — Contrastive Learning + Modelos Clásicos
 
 **URL DEL VIDEO DE EXPLICACION:** [LINK DEL VIDEO VIDEO](https://youtu.be/tsSfXmz2XoQ)
 
